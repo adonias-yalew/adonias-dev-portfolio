@@ -325,8 +325,8 @@ export default function Home() {
                 </span>
               </h1>
               <p className="cover-intro">
-                I’m <strong>Adoni</strong> — a software engineering student who turns tangled
-                problems into useful, considered digital products.
+                I’m <strong>Adoni</strong>, a software engineering student building useful digital
+                products from complex problems.
               </p>
               <div className="cover-actions">
                 <a className="button button-acid" href="#projects">
@@ -390,20 +390,17 @@ export default function Home() {
           <div className="intro-body">
             <div className="intro-prose" data-reveal>
               <p className="lead">
-                I’m studying Software Engineering at <strong>HiLCoE</strong>. Somewhere between the
-                models, the interfaces, and the inevitable edge cases, I found the part I love:
-                making a messy thing make sense.
+                I study Software Engineering at <strong>HiLCoE</strong> and enjoy making complex
+                systems easier to use.
               </p>
               <p>
-                I’m interested in software that earns its place in someone’s day. I move between
-                frontend and full-stack work, following the problem from the first sketch through
-                the data model and into the details a user actually touches.
+                I work across frontend and full-stack development, from data models to user
+                interfaces, with a focus on practical software.
               </p>
               <p>
-                I don’t expect the first version to be perfect. I do expect it to teach me something
-                worth carrying into the next one.
+                Each version is a chance to learn and improve.
               </p>
-              <p>I’m working toward a career building dependable full-stack products with teams that care about thoughtful engineering and the people using what they make.</p>
+              <p>I’m building toward a career creating dependable products with thoughtful teams.</p>
               <a className="case-link" href="#toolkit">
                 A little more about how I work <ArrowRight size={15} />
               </a>
@@ -451,7 +448,7 @@ export default function Home() {
                 <em>curiosity.</em>
               </>
             }
-            aside="Real projects, real constraints, and the engineering choices that made them work."
+            aside="Selected projects, their challenges, and how they work."
           />
           <div className="project-list">
             {featured.map(
@@ -534,7 +531,7 @@ export default function Home() {
                 <em>keeps growing.</em>
               </>
             }
-            aside="Technologies I use across my work and studies. Picked for the problem, never the other way around."
+            aside="Tools I use in my work and studies, chosen for each problem."
           />
           <div className="toolkit-index">
             {skillRows.map(({ number, name, items, logos }) => (
@@ -558,8 +555,7 @@ export default function Home() {
           <div className="exploring">
             <span className="mono">CURRENTLY PULLING ON THIS THREAD ↘</span>
             <p>
-              Reliable full-stack systems, backend architecture, and the small product decisions
-              that make software easier to live with.
+              Full-stack systems, backend architecture, and usable product design.
             </p>
             <span className="exploring-scribble">still learning!</span>
           </div>
@@ -576,7 +572,7 @@ export default function Home() {
                 <em>part of the job.</em>
               </>
             }
-            aside="My Software Engineering studies at HiLCoE, alongside certificates and training that document the work of building a foundation."
+            aside="Software Engineering at HiLCoE, supported by certificates and training."
           />
           <div className="education-note">
             <span className="mono">EDUCATION / IN PROGRESS</span>
@@ -621,8 +617,7 @@ export default function Home() {
             <em>problem?</em>
           </h2>
           <p>
-            I’m interested in useful products, meaningful engineering problems, and people who care
-            about the things they put into the world. Tell me what you’re figuring out.
+            Building something useful? I’d be glad to hear about it.
           </p>
           <a className="button button-paper" href={`mailto:${email}`}>
             LET’S TALK <ArrowRight size={17} />
