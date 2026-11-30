@@ -87,9 +87,8 @@ const credentials = [
   },
 ];
 const chapters = [
-  ["about", "The mind"],
+  ["about", "Experience"],
   ["projects", "Selected work"],
-  ["thinking", "How I think"],
   ["toolkit", "Toolkit"],
   ["credentials", "Credentials"],
   ["contact", "Say hello"],
@@ -283,8 +282,11 @@ export default function Home() {
             aria-label="Main navigation"
           >
             {chapters
-              .filter(([id]) => id !== "about" && id !== "thinking")
-              .map(([id, label], index) => {
+              .filter(([id]) => id !== "about")
+              .map(([id, label]) => {
+                const sectionNumber = String(
+                  chapters.findIndex(([chapterId]) => chapterId === id) + 1,
+                ).padStart(2, "0");
                 return (
               <a
                 key={id}
@@ -292,7 +294,7 @@ export default function Home() {
                 href={`#${id}`}
                 onClick={() => setMenuOpen(false)}
               >
-                <span>0{index + 1}</span>
+                <span>{sectionNumber}</span>
                 {label}
               </a>
                 );
@@ -375,65 +377,51 @@ export default function Home() {
         <section className="chapter intro-section" id="about">
           <SectionHeading
             number="01"
-            label="THE PERSON & THE PRACTICE"
+            label="EXPERIENCE & EDUCATION"
             title={
               <>
-                Ideas are easy.
+                Learning by
                 <br />
-                <em>Making them useful</em>
-                <br />
-                is the work.
+                <em>building</em>.
               </>
             }
-            aside="A student of software, a collector of good questions, and a builder by habit."
+            aside="Education, training, and practical experience."
           />
           <div className="intro-body">
-            <div className="intro-prose" data-reveal>
-              <p className="lead">
-                I study Software Engineering at <strong>HiLCoE</strong> and enjoy making complex
-                systems easier to use.
-              </p>
-              <p>
-                I work across frontend and full-stack development, from data models to user
-                interfaces, with a focus on practical software.
-              </p>
-              <p>
-                Each version is a chance to learn and improve.
-              </p>
-              <p>I’m building toward a career creating dependable products with thoughtful teams.</p>
-              <a className="case-link" href="#toolkit">
-                A little more about how I work <ArrowRight size={15} />
-              </a>
+            <div className="experience-visual" data-reveal>
+              <img src="/my-pic-insa.jpg" alt="Adonias during his development studies at INSA" />
             </div>
-            <ol className="principles" data-reveal>
-              <li>
-                <span>NOTE 001 / START HERE</span>
-                <p>
-                  Get curious about the problem
-                  <br />
-                  <em>before getting clever with code.</em>
-                </p>
-                <b>01</b>
-              </li>
-              <li>
-                <span>NOTE 002 / MAKE CHOICES</span>
-                <p>
-                  Trade-offs are part of the design.
-                  <br />
-                  <em>Name them, then make them.</em>
-                </p>
-                <b>02</b>
-              </li>
-              <li>
-                <span>NOTE 003 / KEEP GOING</span>
-                <p>
-                  Build a version. Learn from it.
-                  <br />
-                  <em>Make the next one better.</em>
-                </p>
-                <b>03</b>
-              </li>
-            </ol>
+            <div className="experience-details">
+              <div className="experience-intro" data-reveal>
+                <span className="mono">A PATH BUILT THROUGH PRACTICE</span>
+                <p>I’m growing as a developer through focused study, hands-on training, and building practical web projects.</p>
+              </div>
+              <ol className="principles experience-list" data-reveal>
+                <li>
+                  <span>EDUCATION / HiLCoE</span>
+                  <p>
+                    Software Engineering
+                    <br />
+                    <em>Currently studying</em>
+                  </p>
+                  <b>01</b>
+                </li>
+                <li>
+                  <span>TRAINING / INSA</span>
+                  <p>
+                    Weekend Development
+                    <br />
+                    <em>Graduate</em>
+                  </p>
+                  <b>02</b>
+                </li>
+                <li>
+                  <span>EXPERIENCE / PROJECTS</span>
+                  <p>Frontend &amp; Full-stack</p>
+                  <b>03</b>
+                </li>
+              </ol>
+            </div>
           </div>
         </section>
 
@@ -522,7 +510,7 @@ export default function Home() {
 
         <section className="chapter toolkit-section" id="toolkit">
           <SectionHeading
-            number="04"
+            number="03"
             label="TOOLS I REACH FOR"
             title={
               <>
@@ -563,7 +551,7 @@ export default function Home() {
 
         <section className="chapter credentials-section" id="credentials">
           <SectionHeading
-            number="05"
+            number="04"
             label="THE LEARNING LOG / DOCUMENTED CREDENTIALS"
             title={
               <>
@@ -608,7 +596,7 @@ export default function Home() {
         <section className="closing" id="contact">
           <div className="closing-orbit" />
           <div className="closing-top mono">
-            <span>06 / THE NEXT CHAPTER</span>
+            <span>05 / THE NEXT CHAPTER</span>
             <span>MY INBOX IS OPEN</span>
           </div>
           <h2>
