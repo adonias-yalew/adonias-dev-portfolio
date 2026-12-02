@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowDown,
@@ -374,56 +374,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="chapter intro-section" id="about">
-          <SectionHeading
-            number="01"
-            label="EXPERIENCE & EDUCATION"
-            title={
-              <>
-                Learning by
-                <br />
-                <em>building</em>.
-              </>
-            }
-            aside="Education, training, and practical experience."
-          />
-          <div className="intro-body">
-            <div className="experience-visual" data-reveal>
-              <img src="/my-pic-insa.jpg" alt="Adonias during his development studies at INSA" />
-            </div>
-            <div className="experience-details">
-              <div className="experience-intro" data-reveal>
-                <span className="mono">A PATH BUILT THROUGH PRACTICE</span>
-                <p>I’m growing as a developer through focused study, hands-on training, and building practical web projects.</p>
-              </div>
-              <ol className="principles experience-list" data-reveal>
-                <li>
-                  <span>EDUCATION / HiLCoE</span>
-                  <p>
-                    Software Engineering
-                    <br />
-                    <em>Currently studying</em>
-                  </p>
-                  <b>01</b>
-                </li>
-                <li>
-                  <span>TRAINING / INSA</span>
-                  <p>
-                    Weekend Development
-                    <br />
-                    <em>Graduate</em>
-                  </p>
-                  <b>02</b>
-                </li>
-                <li>
-                  <span>EXPERIENCE / PROJECTS</span>
-                  <p>Frontend &amp; Full-stack</p>
-                  <b>03</b>
-                </li>
-              </ol>
-            </div>
-          </div>
-        </section>
+        <ExperienceEducation />
 
         <section className="chapter projects-section" id="projects">
           <SectionHeading
@@ -661,6 +612,113 @@ export default function Home() {
         </footer>
       </main>
     </>
+  );
+}
+
+const journey = [
+  {
+    category: "EDUCATION / HiLCoE",
+    title: "B.Sc. in Software Engineering",
+    date: "Expected 2027",
+    note: "AASTU Freshman",
+    gpa: "Current GPA: 3.88",
+    detail: "",
+  },
+  {
+    category: "EXPERIENCE / LAKOTEL FABRICA",
+    title: "System User Training",
+    date: "Feb 2026 – Oct 2026",
+    detail: "Hands-on guidance on system features, daily workflows, operational tasks, and basic troubleshooting, with ongoing user support.",
+  },
+  {
+    category: "EXPERIENCE / DR. MIHERTU",
+    title: "Website & Technical Support",
+    date: "2026",
+    detail: "Designed and developed a professional website, provided ongoing website and software support, troubleshot operational issues, and assisted with basic networking and system configuration.",
+  },
+  {
+    category: "TRAINING / INSA",
+    title: "Weekend Development",
+    date: "Graduate",
+    detail: "",
+  },
+];
+
+function ExperienceEducation() {
+  const [active, setActive] = useState(0);
+  const [expanded, setExpanded] = useState<number | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const itemRefs = useRef<(HTMLElement | null)[]>([]);
+
+  useEffect(() => {
+    const items = itemRefs.current.filter(Boolean) as HTMLElement[];
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) setActive(Number((visible.target as HTMLElement).dataset.index));
+    }, { rootMargin: "-30% 0px -48% 0px", threshold: [0, 0.25, 0.6] });
+    items.forEach((item) => observer.observe(item));
+
+    const section = sectionRef.current;
+    const updateProgress = () => {
+      if (!section) return;
+      const rect = section.getBoundingClientRect();
+      const progress = Math.max(0, Math.min(1, (window.innerHeight * 0.72 - rect.top) / (rect.height - window.innerHeight * 0.28)));
+      section.style.setProperty("--journey-progress", `${progress * 100}%`);
+      section.style.setProperty("--list-progress", `${progress}`);
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        section.style.setProperty("--photo-shift", `${Math.max(-10, Math.min(10, (window.innerHeight * 0.5 - rect.top) * 0.012))}px`);
+      }
+    };
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
+    };
+  }, []);
+
+  const jumpTo = (index: number) => itemRefs.current[index]?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+
+  return (
+    <section className="chapter intro-section journey-section" id="about" ref={sectionRef}>
+      <div className="journey-heading" data-reveal><SectionHeading number="01" label="EXPERIENCE & EDUCATION" title={<>Learning by<br /><em>building</em>.</>} aside="Education, training, and practical experience." /></div>
+      <div className="journey-layout">
+        <nav className="journey-nav" aria-label="Experience and education timeline">
+          {journey.map((item, index) => <button key={item.category} className={active === index ? "is-active" : ""} onClick={() => jumpTo(index)} aria-label={`Go to ${item.category}`} aria-current={active === index ? "step" : undefined}>{String(index + 1).padStart(2, "0")}</button>)}
+        </nav>
+        <div className="journey-main">
+          <div className="journey-intro" data-reveal>
+            <span className="mono">A PATH BUILT BY DOING.</span>
+            <p>I’m growing as a developer through focused study, hands-on training, and building practical software for real-world needs.</p>
+          </div>
+          <div className="journey-content">
+            <div className={`experience-visual ${active === 3 ? "is-climax" : ""}`}>
+              <div className="experience-photo-window"><img src="/my-pic-insa.jpg" alt="Adonias during his development studies at INSA" /></div>
+              <span className="photo-caption mono">INSA / DEVELOPMENT STUDIES</span>
+              <span className="photo-index mono">2026</span>
+            </div>
+            <ol className="journey-list">
+              {journey.map((item, index) => (
+                <li key={item.category} ref={(node) => { itemRefs.current[index] = node; }} data-index={index} className={`${active === index ? "is-active" : ""} ${expanded === index ? "is-expanded" : ""}`}>
+                  <span className="journey-dot" aria-hidden="true" />
+                  <button className="journey-entry" onClick={() => setExpanded(expanded === index ? null : index)} aria-expanded={expanded === index}>
+                    <span className="journey-category mono">{item.category}</span>
+                    <span className="journey-title">{item.title}</span>
+                    <span className={`journey-date ${index === 3 ? "graduate-stamp" : ""}`}>{item.date}</span>
+                    {"note" in item && item.note && <span className="journey-date">{item.note}</span>}
+                    {"gpa" in item && item.gpa && <span className="journey-date">{item.gpa}</span>}
+                    {item.detail && <span className="journey-detail">{item.detail}</span>}
+                    <span className="journey-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 

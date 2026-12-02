@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#171615" />
+    <meta name="theme-color" content="#f4efe6" />
     <meta
       name="description"
       content="Adonias Yalew — field notes on software projects, engineering practice, and learning journey."
@@ -16,9 +16,9 @@
     <script>
       try {
         document.documentElement.dataset.theme =
-          localStorage.getItem("adonias-theme") === "light" ? "light" : "dark";
+          localStorage.getItem("adonias-theme") === "dark" ? "dark" : "light";
       } catch {
-        document.documentElement.dataset.theme = "dark";
+        document.documentElement.dataset.theme = "light";
       }
     </script>
     <script type="module" src="/src/main.tsx"></script>

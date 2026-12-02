@@ -4,8 +4,8 @@ import { Moon, Sun } from "lucide-react";
 type Theme = "light" | "dark";
 
 function readTheme(): Theme {
-  if (typeof window === "undefined") return "dark";
-  return window.localStorage.getItem("adonias-theme") === "light" ? "light" : "dark";
+  if (typeof window === "undefined") return "light";
+  return window.localStorage.getItem("adonias-theme") === "dark" ? "dark" : "light";
 }
 
 export default function ThemeToggle() {
